@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Am Sorry 🥹</title>
+<style>
+body {
+background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+height: 100vh;
+margin: 0;
+font-family: 'Segoe UI', sans-serif;
+text-align: center;
+padding: 20px;
+}
+h1 { color: #ff3366; font-size: 3rem; margin-bottom: 15px; }
+p { font-size: 1.4rem; color: white; background-color: rgba(255, 51, 102, 0.7); padding: 20px; border-radius: 15px; max-width: 500px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+.options { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 1.2rem; color: #ff3366; }
+label { cursor: pointer; }
+button { margin-top: 20px; padding: 10px 20px; border: none; background-color: #ff3366; color: white; font-size: 1rem; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+button:hover { background-color: #ff5c8a; }
+</style>
+</head>
+<body>
+<h1>💌 I Am Sorry 💌</h1>
+<p>Meri hi galti hai... please maaf krde? merese baat mt kr but block bhi toh mt kr.. meh next time se pakka asii faltu bate nahi krunga promise! 💔<br><br> Agar aap jaisi pyari ladki ko mujhe maaf karna hai toh Yes ko click karo, agar nahi karna toh No ko click karo. 🥹❤️</p>
+
+
+<form id="forgiveForm">
+<div class="options">
+<label><input type="checkbox" id="yesBox"> Yes</label>
+<label><input type="checkbox" id="noBox"> No</label>
+</div>
+<button type="submit">Submit</button>
+</form>
+
+
+<script>
+const yesBox = document.getElementById('yesBox');
+const noBox = document.getElementById('noBox');
+
+
+yesBox.addEventListener('change', () => { if (yesBox.checked) noBox.checked = false; });
+noBox.addEventListener('change', () => { if (noBox.checked) yesBox.checked = false; });
+
+
+document.getElementById('forgiveForm').addEventListener('submit', function(event) {
+event.preventDefault();
+if (yesBox.checked) {
+window.location.href = 'second.html';
+} else if (noBox.checked) {
+window.location.href = 'no.html';
+} else {
+alert('Please tick Yes or No before submitting.');
+}
+});
+</script>
+</body>
+</html>
